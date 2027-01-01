@@ -509,16 +509,16 @@
     .btn-primary:active { background: var(--primary-press); }
     .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
 
-    /* ── 브릿지 CTA ─────────────────────────────── */
+    /* ── 결과 하단 · 같은 타깃 유료 직행 버튼 1개 ─────────── */
     .bridge {
       background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
       border: 1px solid #D6E4FF;
+      text-align: center;
     }
-    .bridge-eyebrow { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--primary); }
-    .bridge-body { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); line-height: 1.6; }
-    .bridge-body span { display: block; margin-top: 4px; color: var(--ink-3); font-size: 13px; }
-    .bridge .btn { font-size: 14px; gap: 4px; white-space: nowrap; padding-left: 8px; padding-right: 8px; }
-    .bridge .btn + .btn { margin-top: 8px; }
+    .bridge-tag { display: inline-block; margin: 0 0 10px; padding: 4px 10px; border-radius: 999px; background: #EAF2FF; color: var(--primary); font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+    .bridge .btn { font-size: 15px; gap: 4px; white-space: nowrap; padding-left: 8px; padding-right: 8px; }
+    .bridge-sub { margin: 10px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; word-break: keep-all; }
+    .bridge-sub .nw { white-space: nowrap; }
 
     /* ── 상호 링크 ──────────────────────────────── */
     .xlink { padding: 16px 18px; }
@@ -707,19 +707,13 @@
       <p class="copy-msg" id="copyMsg" role="status"></p>
     </section>
 
-    <!-- ── 브릿지 CTA ────────────────────────────── -->
-    <section class="card bridge" id="bridge" aria-labelledby="bridgeTitle">
-      <p class="bridge-eyebrow" id="bridgeTitle">숫자 맞추는 데 시간이 걸린다면</p>
-      <p class="bridge-body">
-        주문 내역을 붙여넣으면 공급가액·매출세액·수수료 매입세액·납부할 세액이 수식으로 정리되고, 홈택스 신고서 (1)~(9)칸에 옮겨 적을 숫자가 자동으로 나와요.
-        <span>엑셀·구글시트 · 바로 다운로드</span>
-      </p>
+    <!-- ── 결과 하단 · 같은 타깃 유료 직행 버튼 1개 ─────────── -->
+    <section class="card bridge" id="bridge" aria-label="부가세 신고 전 자료 자동 정리표 · 리틀리 월 멤버십">
+      <p class="bridge-tag" id="bridgeTitle">리틀리 월 멤버십</p>
       <a class="btn btn-primary" id="bridgeVat"
         href="https://litt.ly/flowworkshop/sale/mZByXV0?utm_source=vat_slot&amp;utm_medium=web&amp;utm_campaign=vat2027"
-        target="_blank" rel="noopener noreferrer">부가세 신고 전 자료 자동 정리표 보기</a>
-      <a class="btn btn-ghost" id="bridgeAll"
-        href="https://litt.ly/flowworkshop?utm_source=vat_slot&amp;utm_medium=web&amp;utm_campaign=vat2027"
-        target="_blank" rel="noopener noreferrer">리틀리 무료 자료·템플릿 모아보기</a>
+        target="_blank" rel="noopener noreferrer">부가세 신고 전 자료 자동 정리표 보기 →</a>
+      <p class="bridge-sub">스마트스토어·쿠팡 정산 파일 넣으면 신고 전 숫자 확인 끝나는 <span class="nw">엑셀·구글시트</span></p>
     </section>
 
     <section class="card xlink" aria-labelledby="xlinkTitle">
