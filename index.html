@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#F2F4F7" />
+  <title>부가세 칸 바로 찾기</title>
+  <meta name="description" content="스마트스토어·쿠팡·리틀리 매출, 홈택스 부가세 신고서 어느 칸에 얼마를 적는지 3초 만에 확인해 보세요. 2026년 2기 확정신고(2027년 1월 25일 마감) 기준." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='32' y='41' font-family='Arial,Helvetica,sans-serif' font-size='24' font-weight='800' fill='%23fff' text-anchor='middle'%3E1/25%3C/text%3E%3C/svg%3E" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="부가세 칸 바로 찾기" />
+  <meta property="og:title" content="부가세 칸 바로 찾기" />
+  <meta property="og:description" content="스마트스토어·쿠팡·리틀리 매출, 어느 칸에 적는지 3초 확인." />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F2F4F7;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --ink-3: #7B8798;
+      --line: #E2E8F0;
+      --line-soft: #EEF2F7;
+      --primary: #2563EB;
+      --primary-press: #1D4ED8;
+      --primary-soft: #EAF1FF;
+      --easy: #067A57;
+      --easy-bg: #E3F6EE;
+      --caution: #A15C07;
+      --caution-bg: #FFF1D6;
+      --tight: #C02418;
+      --tight-bg: #FDE9E7;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .05);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+        "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      color-scheme: light;
+      word-break: keep-all;
+    }
+    button, input { font: inherit; color: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .page {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px calc(40px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 560px) {
+      .page { padding-top: 36px; }
+    }
+
+    /* ── 상단 브랜드 ─────────────────────────────── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+    .logo-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      flex: none;
+    }
+    .logo-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero { padding: 0 4px 16px; }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 27px;
+      line-height: 1.28;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 em { font-style: normal; color: var(--primary); }
+    .hero-sub { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+    /* ── 카드 ───────────────────────────────────── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .field-label .opt { font-weight: 600; color: var(--ink-3); font-size: 12.5px; }
+
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chips.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .chips.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .chip {
+      min-height: 46px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink-2);
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: background .12s, border-color .12s, color .12s, transform .06s;
+      padding: 6px 4px;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+    .chip:active { transform: scale(.97); }
+    .chip.is-active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .chip .tick { display: none; font-size: 12px; margin-left: 4px; }
+    .chan-grid .chip { min-height: 48px; font-size: 14px; }
+    .chan-grid .chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .chan-grid .chip .tick { display: none; }
+    .chan-grid .chip.is-active .tick { display: inline; }
+
+    .help {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      line-height: 1.5;
+    }
+    .help.is-warn { color: var(--caution); }
+
+    .divider { height: 1px; background: var(--line-soft); margin: 20px 0 16px; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-hint { margin: 0 0 12px; font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+
+    .notice {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .notice.amber { background: var(--caution-bg); color: #6B3D05; }
+    .notice.amber b { display: block; font-size: 15px; font-weight: 800; color: var(--caution); margin-bottom: 4px; }
+    .notice.amber ul { margin: 6px 0 0; padding-left: 18px; }
+    .notice.amber li { margin: 3px 0; }
+
+    /* ── 결과 ───────────────────────────────────── */
+    .result { scroll-margin-top: 16px; }
+    .eyebrow {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .big {
+      margin: 0;
+      font-size: clamp(32px, 10vw, 42px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+    }
+    .big.is-zero { color: var(--ink-3); font-size: 30px; }
+    .result-sub { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+    .result-sub b { color: var(--ink); font-weight: 700; }
+    .result-sub .sub-note { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-3); }
+
+    .block { margin-top: 22px; }
+    .block-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .chan {
+      margin-top: 18px;
+      padding: 16px 14px 14px;
+      border-radius: 16px;
+      background: #F8FAFF;
+      border: 1px solid #DCE7FB;
+    }
+    .chan-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .chan-where {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+    .chan-where b { font-weight: 700; color: var(--ink); }
+
+    .slot {
+      margin-top: 12px;
+      padding: 12px 12px 11px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line-soft);
+    }
+    .slot-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .boxno {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex: none;
+    }
+    .boxname { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .slot-line {
+      margin: 7px 0 0;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+    .slot-line b { color: var(--ink); font-weight: 700; }
+    .slot-ex {
+      margin: 7px 0 0;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: #1E3A8A;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .traps { margin-top: 14px; }
+    .traps-title {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--caution);
+    }
+    .trap-list { list-style: none; margin: 0; padding: 0; }
+    .trap-list li {
+      position: relative;
+      padding: 0 0 0 15px;
+      margin-bottom: 9px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+    .trap-list li:last-child { margin-bottom: 0; }
+    .trap-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--caution);
+    }
+    .trap-list b { display: block; color: var(--ink); font-weight: 800; font-size: 13.5px; }
+
+    .common {
+      margin-top: 22px;
+      padding-top: 4px;
+      border-top: 1px solid var(--line-soft);
+    }
+    .common .trap-list b { font-size: 13.5px; }
+
+    .tip {
+      margin: 16px 0 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: #1E3A8A;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .tip b { font-weight: 800; }
+
+    .disclaimer {
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--line-soft);
+      color: var(--ink-3);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .disclaimer b { color: var(--ink-2); font-weight: 700; }
+    .disclaimer p { margin: 0; }
+    .disclaimer p + p { margin-top: 4px; }
+
+    .result-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .result-foot .rate-note { font-size: 12px; color: var(--ink-3); }
+    .btn-link {
+      background: none;
+      border: 0;
+      color: var(--ink-3);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 10px 4px;
+      min-height: 44px;
+    }
+
+    /* ── 금액 나누기 ─────────────────────────────── */
+    .money-input {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 0 14px;
+      height: 54px;
+      background: #fff;
+      transition: border-color .12s, box-shadow .12s;
+    }
+    .money-input:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+    }
+    .money-input input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: right;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      height: 100%;
+      padding: 0;
+    }
+    .money-input input::placeholder { color: var(--ink-3); font-weight: 600; }
+    .money-input .unit { color: var(--ink-2); font-weight: 700; font-size: 15px; flex: none; }
+
+    .split-out {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+    }
+    .split-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 0;
+      font-size: 14px;
+      color: #1E3A8A;
+    }
+    .split-row .k { font-weight: 700; }
+    .split-row .v { font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -0.02em; }
+    .split-row .v.is-zero { color: var(--ink-3); }
+    .split-note { margin: 6px 0 0; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+
+    /* ── 체크리스트 ─────────────────────────────── */
+    .check-count {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .bar-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+    .bar-label { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+    .bar-track { height: 10px; border-radius: 999px; background: var(--line-soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; min-width: 0; background: var(--primary); transition: width .3s cubic-bezier(.2, .8, .2, 1); }
+    .bar-fill.is-done { background: var(--easy); }
+
+    .checklist { list-style: none; margin: 14px 0 0; padding: 0; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 2px;
+      border-bottom: 1px dashed var(--line-soft);
+      cursor: pointer;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .check-item:last-child { border-bottom: 0; }
+    .check-item input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+    .check-box {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      margin-top: 0;
+      border-radius: 7px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      transition: background .12s, border-color .12s;
+    }
+    .check-box svg { width: 14px; height: 14px; opacity: 0; transition: opacity .12s; }
+    .check-item input:checked + .check-box { background: var(--primary); border-color: var(--primary); }
+    .check-item input:checked + .check-box svg { opacity: 1; }
+    .check-item input:focus-visible + .check-box { box-shadow: 0 0 0 4px rgba(37, 99, 235, .2); }
+    .check-item input:checked ~ .check-text { color: var(--ink-3); }
+    .check-text { padding-top: 1px; }
+    .check-text b { font-weight: 700; }
+
+    .check-msg { margin: 12px 0 0; font-size: 13px; font-weight: 700; color: var(--easy); min-height: 20px; }
+    .copy-msg { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); min-height: 18px; }
+
+    .cta-row { display: grid; gap: 8px; margin-top: 14px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 54px;
+      border-radius: 14px;
+      border: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+      padding: 12px 14px;
+      transition: background .12s, transform .06s, box-shadow .12s;
+    }
+    .btn:active { transform: scale(.985); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(37, 99, 235, .22); }
+    .btn-primary:active { background: var(--primary-press); }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+
+    /* ── 브릿지 CTA ─────────────────────────────── */
+    .bridge {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+      border: 1px solid #D6E4FF;
+    }
+    .bridge-eyebrow { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--primary); }
+    .bridge-body { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+    .bridge-body span { display: block; margin-top: 4px; color: var(--ink-3); font-size: 13px; }
+    .bridge .btn { font-size: 14px; gap: 4px; white-space: nowrap; padding-left: 8px; padding-right: 8px; }
+    .bridge .btn + .btn { margin-top: 8px; }
+
+    /* ── 상호 링크 ──────────────────────────────── */
+    .xlink { padding: 16px 18px; }
+    .xlink-eyebrow { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--ink-3); }
+    .xlink-link {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .xlink-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .xlink-name small { font-size: 12px; font-weight: 700; color: var(--primary); margin-left: 4px; }
+    .xlink-desc { font-size: 12.5px; color: var(--ink-2); }
+
+    .page-foot {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <span class="logo-mark" aria-hidden="true">1/25</span>
+      <span class="logo-name">부가세 칸 바로 찾기</span>
+    </div>
+
+    <header class="hero">
+      <h1>부가세 칸 <em>바로 찾기</em></h1>
+      <p class="hero-sub">스마트스토어·쿠팡·리틀리 매출, 어느 칸에 적는지 3초 확인</p>
+    </header>
+
+    <!-- ── 선택 ─────────────────────────────────── -->
+    <section class="card" aria-labelledby="formTitle">
+      <h2 class="section-title" id="formTitle" style="margin-bottom:14px;">내 신고 유형과 판매 채널</h2>
+
+      <span class="field-label" id="typeLabel">과세유형</span>
+      <div class="chips two" role="group" aria-labelledby="typeLabel">
+        <button type="button" class="chip is-active" data-type="general" aria-pressed="true">일반과세자</button>
+        <button type="button" class="chip" data-type="simple" aria-pressed="false">간이과세자</button>
+      </div>
+      <p class="help" id="typeHelp">개인 일반과세자 · 2026년 2기(7~12월분) 확정신고 · 2027년 1월 25일(월) 마감 기준이에요. 홈택스 신고서 ‘과세표준 및 매출세액’ (1)~(9)칸을 찾아 드려요.</p>
+
+      <div class="notice amber" id="simpleBanner" hidden>
+        <b>간이과세자라면 이 안내는 안 맞아요</b>
+        간이과세자는 일반과세자 신고서의 (1)~(9)칸을 쓰지 않고, 간이과세자 전용 신고서를 써요.
+        <ul>
+          <li>신고는 1년에 한 번, 다음 해 1월 25일까지예요. 2026년 실적은 2027년 1월 25일(월)까지예요.</li>
+          <li>세금은 매출에 업종별 부가가치율을 곱해 계산해요.</li>
+          <li>신고 전에 홈택스 간이과세자 신고 안내를 꼭 확인하세요.</li>
+        </ul>
+      </div>
+
+      <div id="generalArea">
+        <div class="divider"></div>
+        <span class="field-label" id="chLabel">판매하는 채널 <span class="opt">여러 개 선택할 수 있어요</span></span>
+        <div class="chips two chan-grid" role="group" aria-labelledby="chLabel" id="chanGroup">
+          <button type="button" class="chip is-active" data-chan="smartstore" aria-pressed="true">스마트스토어<span class="tick" aria-hidden="true">✓</span></button>
+          <button type="button" class="chip" data-chan="coupang" aria-pressed="false">쿠팡<span class="tick" aria-hidden="true">✓</span></button>
+          <button type="button" class="chip" data-chan="littly" aria-pressed="false">리틀리/토스·PG<span class="tick" aria-hidden="true">✓</span></button>
+          <button type="button" class="chip" data-chan="kmong" aria-pressed="false">크몽·오픈마켓<span class="tick" aria-hidden="true">✓</span></button>
+          <button type="button" class="chip" data-chan="bank" aria-pressed="false">개인계좌 입금<span class="tick" aria-hidden="true">✓</span></button>
+        </div>
+        <p class="help">고른 채널만큼 아래에 ‘어디 칸에 무엇을 적는지’와 ‘많이 틀리는 함정’이 바로 나와요.</p>
+      </div>
+    </section>
+
+    <!-- ── 결과 ─────────────────────────────────── -->
+    <section class="card result" id="result" aria-live="polite" aria-labelledby="resultTitle">
+      <p class="eyebrow" id="resultTitle">고른 채널이 들어가는 칸</p>
+      <p class="big" id="resBig">(3) · (4)칸</p>
+      <p class="result-sub" id="resSub"></p>
+
+      <div id="chanCards"></div>
+
+      <div class="common" id="commonBlock">
+        <h2 class="block-title">어느 채널이든 공통으로 틀리는 것</h2>
+        <ul class="trap-list" id="commonList"></ul>
+      </div>
+
+      <p class="tip" id="resTip"><b>다 적었으면 합계부터 맞춰 보세요.</b> (9) 합계 칸은 (1)~(8)칸을 다 더한 금액이에요. 홈택스 과세표준명세 (35) 합계와 같은지 확인해요.</p>
+
+      <div class="disclaimer">
+        <p><b>개인 일반과세자 부가가치세 신고서(별지 제21호서식, 2026. 3. 20. 개정)의 ‘과세표준 및 매출세액’ (1)~(9)칸 구조 기준이에요.</b> 2026년 2기(7~12월분) 확정신고 · 2027년 1월 25일(월) 마감 · 2026-12-31 확인.</p>
+        <p>· 이 페이지는 신고 전 숫자를 맞춰 보는 정리 보조 자료예요. 세무 신고를 대신하지 않고, 세무사 감수를 받은 내용도 아니에요. 신고 금액과 공제 여부는 사업 형태·업종·증빙에 따라 달라질 수 있어요. 판단이 필요하면 홈택스 상담(126)이나 세무사에게 확인하세요.</p>
+        <p>· (20) 신용카드매출전표등 발행공제는 2026년 7~12월 결제분 1.3% · 연 1,000만 원 한도예요(부가가치세법 제46조, 2026-12-22 공포 법률로 2027년 12월 31일까지 연장). 대상 업종 개인사업자만 받을 수 있고, 공제액은 낼 세금을 넘지 않아요.</p>
+        <p>· 신고 기한과 홈택스 미리 불러오기 일정(판매·결제대행 자료는 1월 중순 이후)은 홈택스 공지로 한 번 더 확인하세요.</p>
+      </div>
+
+      <div class="result-foot">
+        <span class="rate-note">2026년 2기 기준 · 2026-12-31 확인</span>
+        <button type="button" class="btn-link" id="resetChannels">선택 초기화</button>
+      </div>
+    </section>
+
+    <!-- ── 금액 나누기 ───────────────────────────── -->
+    <section class="card" id="splitCard" aria-labelledby="splitTitle">
+      <h2 class="section-title" id="splitTitle">결제금액 나누기</h2>
+      <p class="section-hint" style="margin-top:4px;">신고서 <b>금액 칸</b>에는 부가세를 뺀 공급가액을, <b>세액 칸</b>에는 매출세액(10%)을 적어요. 결제금액(부가세 포함)을 넣어 보세요.</p>
+      <div class="money-input">
+        <input id="splitAmt" name="splitAmt" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done"
+          value="22,000" placeholder="0" aria-label="결제금액 (원)" />
+        <span class="unit">원</span>
+      </div>
+      <div class="chips three" role="group" aria-label="결제금액 예시">
+        <button type="button" class="chip is-active" data-split="22000">22,000원</button>
+        <button type="button" class="chip" data-split="32900">32,900원</button>
+        <button type="button" class="chip" data-split="29800">29,800원</button>
+      </div>
+      <div class="split-out" aria-live="polite">
+        <div class="split-row"><span class="k">금액 칸 (공급가액)</span><span class="v" id="splitBase">20,000원</span></div>
+        <div class="split-row"><span class="k">세액 칸 (매출세액)</span><span class="v" id="splitTax">2,000원</span></div>
+      </div>
+      <p class="split-note" id="splitNote">공급가액 = 결제금액 ÷ 1.1 (원 단위 반올림) · 공급가액 + 매출세액 = 결제금액</p>
+    </section>
+
+    <!-- ── 체크리스트 ────────────────────────────── -->
+    <section class="card" id="checkCard" aria-labelledby="checkTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="checkTitle">신고 전 체크</h2>
+        <span class="check-count" id="checkCount">0 / 8</span>
+      </div>
+      <div class="bar-top">
+        <span class="bar-label" id="checkLabel">8개 중 0개 확인했어요</span>
+      </div>
+      <div class="bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-labelledby="checkLabel" id="checkBar">
+        <div class="bar-fill" id="checkFill" style="width:0%"></div>
+      </div>
+
+      <ul class="checklist" id="checklist">
+        <li><label class="check-item">
+          <input type="checkbox" data-check="c1" />
+          <span class="check-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">모든 판매 채널의 부가세 신고 자료를 내려받았어요</span>
+        </label></li>
+        <li><label class="check-item">
+          <input type="checkbox" data-check="c2" />
+          <span class="check-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">매출은 통장에 들어온 정산금이 아니라 <b>고객이 결제한 총액</b>으로 잡았어요</span>
+        </label></li>
+        <li><label class="check-item">
+          <input type="checkbox" data-check="c3" />
+          <span class="check-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">12월에 결제하고 1월에 구매확정된 주문은 <b>다음 기로</b> 넘겼어요</span>
+        </label></li>
+        <li><label class="check-item">
+          <input type="checkbox" data-check="c4" />
+          <span class="check-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">홈택스에 미리 불러온 카드·현금영수증 금액과 내 자료를 <b>한 번만</b> 맞췄어요</span>
+        </label></li>
+        <li><label class="check-item">
+          <input type="checkbox" data-check="c5" />
+          <span class="check-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">‘기타’ 매출(포인트·휴대폰결제·계좌이체·할인지원금)을 <b>(4)칸</b>에 직접 넣었어요</span>
+        </label></li>
+        <li><label class="check-item">
+          <input type="checkbox" data-check="c6" />
+          <span class="check-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">수수료는 매출에서 빼지 않고, 수수료 세금계산서의 매입세액(수수료 ÷ 11)을 <b>(10)칸</b>에 넣었어요</span>
+        </label></li>
+        <li><label class="check-item">
+          <input type="checkbox" data-check="c7" />
+          <span class="check-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">사업자에게 세금계산서를 발급한 거래는 <b>(1)칸</b>으로 따로 뺐어요</span>
+        </label></li>
+        <li><label class="check-item">
+          <input type="checkbox" data-check="c8" />
+          <span class="check-box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">1월 15일 이후 홈택스 판매(결제)대행 자료를 다시 조회해 내 자료와 대조했어요</span>
+        </label></li>
+      </ul>
+
+      <p class="check-msg" id="checkMsg" role="status"></p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-ghost" id="copyBtn">체크 요약 복사</button>
+      </div>
+      <p class="copy-msg" id="copyMsg" role="status"></p>
+    </section>
+
+    <!-- ── 브릿지 CTA ────────────────────────────── -->
+    <section class="card bridge" id="bridge" aria-labelledby="bridgeTitle">
+      <p class="bridge-eyebrow" id="bridgeTitle">숫자 맞추는 데 시간이 걸린다면</p>
+      <p class="bridge-body">
+        주문 내역을 붙여넣으면 공급가액·매출세액·수수료 매입세액·납부할 세액이 수식으로 정리되고, 홈택스 신고서 (1)~(9)칸에 옮겨 적을 숫자가 자동으로 나와요.
+        <span>엑셀·구글시트 · 바로 다운로드</span>
+      </p>
+      <a class="btn btn-primary" id="bridgeVat"
+        href="https://litt.ly/flowworkshop/sale/mZByXV0?utm_source=vat_slot&amp;utm_medium=web&amp;utm_campaign=vat2027"
+        target="_blank" rel="noopener noreferrer">부가세 신고 전 자료 자동 정리표 보기</a>
+      <a class="btn btn-ghost" id="bridgeAll"
+        href="https://litt.ly/flowworkshop?utm_source=vat_slot&amp;utm_medium=web&amp;utm_campaign=vat2027"
+        target="_blank" rel="noopener noreferrer">리틀리 무료 자료·템플릿 모아보기</a>
+    </section>
+
+    <section class="card xlink" aria-labelledby="xlinkTitle">
+      <p class="xlink-eyebrow" id="xlinkTitle">신고 전에 한 장 더 보고 싶다면</p>
+      <a class="xlink-link" id="xlinkChecklist"
+        href="https://flow-workshop.github.io/my-paycheck-left/vat-checklist.html?utm_source=vat_slot&amp;utm_medium=web&amp;utm_campaign=vat2027"
+        target="_blank" rel="noopener noreferrer">
+        <span class="xlink-name">1월 25일 부가세 신고 전 체크리스트<small>무료 →</small></span>
+        <span class="xlink-desc">통장 입금액·경계 주문·수수료 처리, 신고 전 5가지</span>
+      </a>
+    </section>
+
+    <footer class="page-foot">
+      부가세 칸 바로 찾기 · 2026년 2기 확정신고 기준 · 2026-12-31 확인
+    </footer>
+  </main>
+
+  <script id="vat-slot-core">
+/*!
+ * 부가세 칸 바로 찾기 — 화면 데이터와 동작 (2026년 2기 확정신고 기준)
+ * -----------------------------------------------------------------------------
+ * 근거
+ *  · 부가가치세법 시행규칙 [별지 제21호서식] 일반과세자 부가가치세 신고서 <개정 2026. 3. 20.>
+ *    과세표준 및 매출세액 (1) 세금계산서 발급분 · (2) 매입자발행 세금계산서 ·
+ *    (3) 신용카드·현금영수증 발행분 · (4) 기타(정규영수증 외 매출분) · (5) 영세율 세금계산서 발급분 ·
+ *    (6) 영세율 기타 · (7) 예정신고 누락분 · (8) 대손세액 가감 · (9) 합계 ㉮
+ *    매입세액 (10) 일반매입 ~ (18) 차감계 ㉯ · ㉰ 납부(환급)세액 · (20) 신용카드매출전표등 발행공제 등 · (30) 납부할 세액
+ *  · 국세청 부가가치세 신고·납부 안내: 개인 일반사업자 제2기 확정신고 7.1~12.31 → 다음 해 1.1~1.25
+ *  · 부가가치세법 제46조: 신용카드매출전표등 발행공제 2026년 결제분 1.3%·연 1,000만 원
+ *    (2026-12-22 공포 법률 제22149호로 2027-12-31까지 연장)
+ *  · 부가가치세법 제75조: 판매·결제대행 사업자는 분기 말일 다음 달 15일까지 제출
+ *  · 스마트스토어 고객센터 FAQ(부가세신고 내역), 쿠팡 윙 부가세 신고내역 안내
+ * 외부 요청·쿠키·저장 없음. 모든 동작은 브라우저 안에서 끝난다.
+ */
+(function () {
+  'use strict';
+
+  var SLOTS = {
+    invoice: { no: '(1)', name: '세금계산서 발급분' },
+    card: { no: '(3)', name: '신용카드·현금영수증 발행분' },
+    etc: { no: '(4)', name: '기타(정규영수증 외 매출분)' }
+  };
+
+  var CHANNELS = {
+    smartstore: {
+      label: '스마트스토어',
+      where: '스마트스토어센터 > 정산관리 > 부가세신고 내역 · 조회 기준은 세금신고기준일(구매확정·주문종료일)',
+      slots: [
+        { no: '(3)', name: '신용카드·현금영수증 발행분',
+          what: '신용카드 매출전표(카드 일반·간편결제) · 현금영수증(무통장입금·계좌이체·N페이 머니)',
+          how: '결제금액은 부가세가 포함된 돈이에요. ÷ 1.1 = 공급가액을 금액 칸에, 나머지 10%를 세액 칸에 적어요.',
+          ex: '결제 22,000원 → 금액 20,000 · 세액 2,000' },
+        { no: '(4)', name: '기타(정규영수증 외 매출분)',
+          what: '휴대폰결제 · N페이 포인트 · 네이버 할인지원금 · 배송비 변동 · 스토어 장바구니 쿠폰',
+          how: '스토어 할인쿠폰은 혜택정산의 스토어할인을 먼저 빼고 ÷ 1.1 해요.',
+          ex: '기타 11,000원 → 금액 10,000 · 세액 1,000' }
+      ],
+      traps: [
+        { t: '판매자센터 자료와 홈택스 자료를 더하면 두 번 잡혀요',
+          d: '스마트스토어 금액은 판매(결제)대행 매출자료로도 국세청에 들어와요. 신고 숫자는 스마트스토어 한 곳에서 잡고, 홈택스 자료는 대조용으로만 봐요.' },
+        { t: '‘기타’는 홈택스가 자동으로 못 불러와요',
+          d: '포인트·휴대폰결제·할인지원금은 (4)칸에 직접 적어야 해요. 여기가 가장 많이 빠뜨리는 부분이에요.' },
+        { t: '스토어 할인쿠폰은 내가 부담한 할인',
+          d: '혜택정산 > 스토어할인 금액을 기타 매출에서 먼저 빼고 신고해요.' },
+        { t: '현금영수증은 국세청에 이미 잡혀 있어요',
+          d: '현금성 결제는 현금영수증 신청 여부와 상관없이 국세청으로 넘어가요. 홈택스 현금영수증 매출과 겹치지 않게 한 번만 적어요.' },
+        { t: '12월 결제·1월 구매확정은 다음 기로',
+          d: '기준일이 구매확정·주문종료일(세금신고기준일)이라 이번 7~12월 신고에서는 빠져요.' }
+      ]
+    },
+    coupang: {
+      label: '쿠팡',
+      where: '쿠팡 윙 > 정산 > 부가세 신고내역 · 기준은 매출인식일(구매확정일, 확정 전이면 배송완료 7일 뒤)',
+      slots: [
+        { no: '(3)', name: '신용카드·현금영수증 발행분',
+          what: '신용카드 매출전표 칸 · 현금영수증 칸',
+          how: '결제수단별로 판매금액에서 환불금액을 뺀 순액 ÷ 1.1 = 공급가액을 금액 칸에, 나머지 10%를 세액 칸에 적어요.',
+          ex: '결제 22,000원 → 금액 20,000 · 세액 2,000' },
+        { no: '(4)', name: '기타(정규영수증 외 매출분)',
+          what: '기타 칸(휴대폰결제 · 캐시 · 쿠폰 등)',
+          how: '판매금액에서 환불금액을 뺀 순액 ÷ 1.1 해요.',
+          ex: '기타 11,000원 → 금액 10,000 · 세액 1,000' }
+      ],
+      traps: [
+        { t: '판매와 환불이 따로 찍혀 있어요',
+          d: '결제수단별로 판매금액 − 환불금액 = 순액으로 본 뒤 신고해요. 판매 열만 더하면 매출이 부풀어요.' },
+        { t: '정산금은 매출이 아니에요',
+          d: '수수료를 떼고 70% 먼저, 30%는 나중에 들어와요. 매출은 차감 전 결제금액이에요.' },
+        { t: '쿠팡 지원할인은 빼고',
+          d: '매출금액 = 판매액 − 쿠팡 지원할인. 화면에 있는 매출금액을 그대로 쓰면 돼요.' },
+        { t: '로켓배송 판매자는 구조가 달라요',
+          d: '쿠팡에 상품을 파는 로켓배송(매입)은 쿠팡이 세금계산서를 발행해요. 이 카드는 쿠팡 윙·로켓그로스 판매자 기준이에요.' }
+      ]
+    },
+    littly: {
+      label: '리틀리/토스·PG',
+      where: '리틀리 정산내역 · 토스페이먼츠 같은 PG 관리자 매출내역 (결제일 기준)',
+      slots: [
+        { no: '(3)', name: '신용카드·현금영수증 발행분',
+          what: 'PG를 거친 신용카드·체크카드 결제분',
+          how: '결제금액 ÷ 1.1 = 공급가액을 금액 칸에, 나머지 10%를 세액 칸에 적어요.',
+          ex: '결제 22,000원 → 금액 20,000 · 세액 2,000' },
+        { no: '(4)', name: '기타(정규영수증 외 매출분)',
+          what: '계좌이체·가상계좌 입금, 포인트·간편결제처럼 카드 전표가 안 남는 결제',
+          how: '받은 금액 ÷ 1.1 해요.',
+          ex: '입금 11,000원 → 금액 10,000 · 세액 1,000' }
+      ],
+      traps: [
+        { t: '통장에 들어온 돈은 수수료를 뗀 정산금',
+          d: '리틀리·PG 수수료를 떼고 들어온 돈이에요. 매출은 고객이 결제한 총액이에요.' },
+        { t: '수수료는 매출에서 빼지 말고 매입세액으로',
+          d: '수수료 ÷ 11 = 매입세액. 수수료 1,914원이면 매입세액 174원이에요. 수수료 세금계산서의 세액을 (10)칸에 적어요.' },
+        { t: 'PG 카드 매출도 국세청에 넘어가요',
+          d: '결제대행(PG)을 거친 카드 매출은 판매(결제)대행 자료로도 제출돼요. 홈택스에 미리 불러온 금액과 겹치지 않게 한 번만 적어요.' },
+        { t: '정산일과 결제일이 달라요',
+          d: '정산이 매주·다음 달에 들어와도 홈택스 판매(결제)대행 자료는 결제월 기준이에요. 기간은 결제일로 맞춰 대조해요.' }
+      ]
+    },
+    kmong: {
+      label: '크몽·오픈마켓',
+      where: '크몽 판매자 정산내역 · 오픈마켓은 판매자센터의 부가세 신고내역 (예: ESM+ > 정산관리)',
+      slots: [
+        { no: '(3)', name: '신용카드·현금영수증 발행분',
+          what: '카드로 결제된 판매분',
+          how: '결제금액 ÷ 1.1 = 공급가액을 금액 칸에, 나머지 10%를 세액 칸에 적어요.',
+          ex: '결제 22,000원 → 금액 20,000 · 세액 2,000' },
+        { no: '(4)', name: '기타(정규영수증 외 매출분)',
+          what: '캐시·포인트, 계좌이체처럼 카드 전표가 안 남는 결제',
+          how: '결제금액 ÷ 1.1 해요.',
+          ex: '결제 11,000원 → 금액 10,000 · 세액 1,000' }
+      ],
+      traps: [
+        { t: '정산금을 매출로 적으면 과소 신고예요',
+          d: '수수료를 떼고 들어온 정산금이 아니라 고객이 결제한 총액이 매출이에요.' },
+        { t: '세금계산서를 발급한 사업자 거래는 (1)칸에만',
+          d: '카드로 결제됐어도 세금계산서를 끊었으면 (3)칸에 또 적지 않아요.' },
+        { t: '플랫폼이 발행한 수수료 세금계산서만 매입세액으로',
+          d: '수수료 ÷ 11 = 매입세액. 세금계산서를 받은 것만 (10)칸에 적을 수 있어요.' },
+        { t: '오픈마켓마다 자료 위치가 달라요',
+          d: '판매처마다 메뉴 이름이 달라요. 부가세 신고내역에서 결제수단별 금액을 내려받아요.' }
+      ]
+    },
+    bank: {
+      label: '개인계좌 입금',
+      where: '내 통장 입금 내역 · 현금영수증 발급 내역',
+      slots: [
+        { no: '(4)', name: '기타(정규영수증 외 매출분)',
+          what: '계좌이체로 받은 돈 (현금영수증을 발행하지 않은 건)',
+          how: '받은 금액 ÷ 1.1 = 공급가액을 금액 칸에, 나머지 10%를 세액 칸에 적어요.',
+          ex: '22,000원 받음 → 금액 20,000 · 세액 2,000' },
+        { no: '(3)', name: '신용카드·현금영수증 발행분',
+          what: '현금영수증을 발행한 건',
+          how: '현금영수증에 찍힌 금액 ÷ 1.1 해요.',
+          ex: '현금영수증 22,000원 → 금액 20,000 · 세액 2,000' },
+        { no: '(1)', name: '세금계산서 발급분',
+          what: '사업자에게 세금계산서를 발급한 건',
+          how: '세금계산서에 적은 공급가액과 세액을 그대로 옮겨요.',
+          ex: '공급가액 100,000 · 세액 10,000 → 금액 100,000 · 세액 10,000' }
+      ],
+      traps: [
+        { t: '받은 금액은 부가세가 포함된 돈이에요',
+          d: '(4)칸에는 공급가액만 적어요. 22,000원을 받았으면 금액 20,000 · 세액 2,000이에요.' },
+        { t: '현금영수증 발행분과 겹치지 않게',
+          d: '현금영수증을 끊은 건은 (3)칸에 이미 잡혀요. 같은 건을 (4)칸에 또 적지 않아요.' },
+        { t: '환불·취소한 돈은 빼고',
+          d: '돌려준 돈이 있으면 빼고 남은 금액만 적어요.' },
+        { t: '개인 돈과 섞이지 않게',
+          d: '통장에 개인 돈이 섞였으면 판매 수입만 골라 세요.' }
+      ]
+    }
+  };
+
+  var COMMON_TRAPS = [
+    { t: '매출은 통장에 들어온 돈이 아니에요',
+      d: '수수료를 뗀 정산금이 아니라 고객이 결제한 총액이에요. 빼는 건 내가 부담한 할인·쿠폰과 취소·반품뿐이에요.' },
+    { t: '수수료는 매출에서 빼지 말고 매입세액으로',
+      d: '플랫폼 수수료의 부가세는 매출을 줄이는 게 아니라, 수수료 세금계산서의 세액을 (10)칸에 적어 빼요. 수수료 ÷ 11.' },
+    { t: '세금계산서를 발급했다면 (1)칸에만',
+      d: '카드로 결제됐어도 세금계산서를 끊은 건은 (1)칸에만 적어요. (3)칸에 두 번 적지 않아요.' },
+    { t: '판매(결제)대행 자료는 1월 15일 이후에 다시 조회',
+      d: '플랫폼이 분기 다음 달 15일까지 국세청에 제출해요. 10~12월 자료는 1월 중순 이후에 다 들어와요. 내 자료에 그대로 더하지 말고 대조용으로만 봐요.' },
+    { t: '카드·현금영수증 공제는 (20)칸에',
+      d: '소매업처럼 주로 소비자에게 파는 대상 업종 개인사업자면 카드·현금영수증 결제금액의 1.3%(2026년 7~12월 결제분 · 연 1,000만 원 한도)를 (20)칸에서 빼요. 법인과 직전 연도 공급가액 10억 원 초과 개인사업자는 대상이 아니에요.' }
+  ];
+
+  var CHECK_ITEMS = [
+    { key: 'c1', text: '모든 판매 채널의 부가세 신고 자료를 내려받았어요' },
+    { key: 'c2', text: '매출은 통장에 들어온 정산금이 아니라 고객이 결제한 총액으로 잡았어요' },
+    { key: 'c3', text: '12월에 결제하고 1월에 구매확정된 주문은 다음 기로 넘겼어요' },
+    { key: 'c4', text: '홈택스에 미리 불러온 카드·현금영수증 금액과 내 자료를 한 번만 맞췄어요' },
+    { key: 'c5', text: '‘기타’ 매출(포인트·휴대폰결제·계좌이체·할인지원금)을 (4)칸에 직접 넣었어요' },
+    { key: 'c6', text: '수수료는 매출에서 빼지 않고, 수수료 세금계산서의 매입세액(수수료 ÷ 11)을 (10)칸에 넣었어요' },
+    { key: 'c7', text: '사업자에게 세금계산서를 발급한 거래는 (1)칸으로 따로 뺐어요' },
+    { key: 'c8', text: '1월 15일 이후 홈택스 판매(결제)대행 자료를 다시 조회해 내 자료와 대조했어요' }
+  ];
+
+  var state = { type: 'general', channels: ['smartstore'] };
+
+  function fmt(n) {
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // ── 채널 결과 그리기 ─────────────────────────────────────
+  function renderChannels() {
+    var keys = state.channels.slice();
+    var bigEl = $('resBig');
+    var subEl = $('resSub');
+    var cardsEl = $('chanCards');
+
+    if (keys.length === 0) {
+      bigEl.textContent = '—';
+      bigEl.classList.add('is-zero');
+      subEl.textContent = '판매하는 채널을 위에서 골라 주세요. 여러 개를 한 번에 볼 수 있어요.';
+      cardsEl.innerHTML = '';
+      return;
+    }
+    bigEl.classList.remove('is-zero');
+
+    var seen = {};
+    var order = [];
+    keys.forEach(function (k) {
+      CHANNELS[k].slots.forEach(function (s) {
+        if (!seen[s.no]) { seen[s.no] = true; order.push(s.no + ' ' + s.name); }
+      });
+    });
+    // 번호 순으로 정렬 ((1) → (3) → (4))
+    order.sort(function (a, b) { return a.localeCompare(b); });
+    var nums = order.map(function (x) { return x.split(' ')[0]; });
+    var names = order.map(function (x) { return x.slice(x.indexOf(' ') + 1); });
+    bigEl.textContent = nums.join(' · ') + '칸';
+    subEl.innerHTML = esc(names.join(' · ')) + '<span class="sub-note">금액 칸에 공급가액, 세액 칸에 매출세액(10%)을 적어요.</span>';
+
+    var html = '';
+    keys.forEach(function (k) {
+      var c = CHANNELS[k];
+      html += '<article class="chan" data-chan="' + k + '">';
+      html += '<h3 class="chan-name">' + esc(c.label) + '</h3>';
+      html += '<p class="chan-where"><b>자료:</b> ' + esc(c.where) + '</p>';
+      c.slots.forEach(function (s) {
+        html += '<div class="slot">';
+        html += '<div class="slot-top"><span class="boxno">' + esc(s.no) + '</span><span class="boxname">' + esc(s.name) + '</span></div>';
+        html += '<p class="slot-line"><b>무엇:</b> ' + esc(s.what) + '</p>';
+        html += '<p class="slot-line"><b>얼마:</b> ' + esc(s.how) + '</p>';
+        html += '<p class="slot-ex">' + esc(s.ex) + '</p>';
+        html += '</div>';
+      });
+      html += '<div class="traps"><p class="traps-title">가장 많이 틀리는 함정</p><ul class="trap-list">';
+      c.traps.forEach(function (t) {
+        html += '<li><b>' + esc(t.t) + '</b>' + esc(t.d) + '</li>';
+      });
+      html += '</ul></div></article>';
+    });
+    cardsEl.innerHTML = html;
+  }
+
+  function renderCommon() {
+    $('commonList').innerHTML = COMMON_TRAPS.map(function (t) {
+      return '<li><b>' + esc(t.t) + '</b>' + esc(t.d) + '</li>';
+    }).join('');
+  }
+
+  // ── 과세유형 ─────────────────────────────────────────────
+  function applyType() {
+    var isGeneral = state.type === 'general';
+    $('generalArea').hidden = !isGeneral;
+    $('simpleBanner').hidden = isGeneral;
+    $('result').hidden = !isGeneral;
+    $('splitCard').hidden = !isGeneral;
+    $('checkCard').hidden = !isGeneral;
+    $('typeHelp').textContent = isGeneral
+      ? '개인 일반과세자 · 2026년 2기(7~12월분) 확정신고 · 2027년 1월 25일(월) 마감 기준이에요. 홈택스 신고서 ‘과세표준 및 매출세액’ (1)~(9)칸을 찾아 드려요.'
+      : '간이과세자는 일반과세자 신고서 (1)~(9)칸을 쓰지 않아요. 아래 안내를 먼저 봐 주세요.';
+    $('typeHelp').className = isGeneral ? 'help' : 'help is-warn';
+  }
+
+  // ── 금액 나누기 ──────────────────────────────────────────
+  function calcSplit(amount) {
+    var a = Math.max(0, Math.round(amount));
+    var base = Math.round(a / 1.1);
+    return { amount: a, base: base, tax: a - base };
+  }
+  function renderSplit() {
+    var raw = $('splitAmt').value.replace(/[^0-9]/g, '');
+    var amount = raw ? parseInt(raw, 10) : 0;
+    if (amount > 999999999999) { amount = 999999999999; raw = String(amount); }
+    if (raw) {
+      $('splitAmt').value = parseInt(raw, 10).toLocaleString('ko-KR');
+    } else {
+      $('splitAmt').value = '';
+    }
+    if (!amount) {
+      $('splitBase').textContent = '—';
+      $('splitTax').textContent = '—';
+      $('splitBase').classList.add('is-zero');
+      $('splitTax').classList.add('is-zero');
+      $('splitNote').textContent = '결제금액을 넣으면 공급가액과 매출세액으로 나눠 드려요. 공급가액 = 결제금액 ÷ 1.1 (원 단위 반올림)';
+      return;
+    }
+    var r = calcSplit(amount);
+    $('splitBase').textContent = fmt(r.base) + '원';
+    $('splitTax').textContent = fmt(r.tax) + '원';
+    $('splitBase').classList.remove('is-zero');
+    $('splitTax').classList.remove('is-zero');
+    $('splitNote').textContent = '공급가액 = ' + fmt(r.amount) + '원 ÷ 1.1 (원 단위 반올림) · ' + fmt(r.base) + '원 + ' + fmt(r.tax) + '원 = ' + fmt(r.amount) + '원';
+  }
+
+  // ── 체크리스트 ───────────────────────────────────────────
+  function getChecks() {
+    var out = [];
+    CHECK_ITEMS.forEach(function (it) {
+      var el = document.querySelector('input[data-check="' + it.key + '"]');
+      out.push({ key: it.key, text: it.text, done: !!(el && el.checked) });
+    });
+    return out;
+  }
+  function renderChecks() {
+    var items = getChecks();
+    var done = items.filter(function (x) { return x.done; }).length;
+    var total = items.length;
+    $('checkCount').textContent = done + ' / ' + total;
+    $('checkLabel').textContent = total + '개 중 ' + done + '개 확인했어요';
+    $('checkFill').style.width = Math.round((done / total) * 100) + '%';
+    $('checkFill').classList.toggle('is-done', done === total);
+    $('checkBar').setAttribute('aria-valuenow', String(done));
+    var msg = $('checkMsg');
+    if (done === total) {
+      msg.textContent = '다 확인했어요. 이제 홈택스에 옮겨 적기만 하면 돼요.';
+      msg.style.color = 'var(--easy)';
+    } else if (done === 0) {
+      msg.textContent = '';
+    } else if (done >= Math.ceil(total / 2)) {
+      msg.textContent = '절반 넘게 확인했어요. 남은 ' + (total - done) + '개만 보면 돼요.';
+      msg.style.color = 'var(--primary)';
+    } else {
+      msg.textContent = (total - done) + '개 남았어요.';
+      msg.style.color = 'var(--ink-2)';
+    }
+  }
+
+  function buildSummary() {
+    var items = getChecks();
+    var done = items.filter(function (x) { return x.done; }).length;
+    var lines = [];
+    lines.push('[부가세 칸 바로 찾기] 신고 전 체크 요약');
+    lines.push('· 2026년 2기(7~12월분) 확정신고 · 2027년 1월 25일(월) 마감');
+    var labels = state.channels.map(function (k) { return CHANNELS[k].label; });
+    lines.push('· 고른 채널: ' + (labels.length ? labels.join(', ') : '아직 없음'));
+    if (labels.length) {
+      var seen = {};
+      var boxes = [];
+      state.channels.forEach(function (k) {
+        CHANNELS[k].slots.forEach(function (s) {
+          if (!seen[s.no]) { seen[s.no] = true; boxes.push(s.no + ' ' + s.name); }
+        });
+      });
+      boxes.sort();
+      lines.push('· 들어가는 칸: ' + boxes.join(', '));
+    }
+    lines.push('');
+    items.forEach(function (it, i) {
+      lines.push((i + 1) + '. ' + (it.done ? '[✓] ' : '[ ] ') + it.text);
+    });
+    lines.push('');
+    lines.push('진행 ' + done + ' / ' + items.length);
+    return lines.join('\n');
+  }
+
+  var copyTimer = null;
+  function copyText(text) {
+    var msg = $('copyMsg');
+    function ok() {
+      msg.textContent = '체크 요약을 복사했어요. 메모 앱에 붙여 넣어 보세요.';
+      var btn = $('copyBtn');
+      var old = btn.textContent;
+      btn.textContent = '복사됐어요 ✓';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { btn.textContent = old; }, 1800);
+    }
+    function fail() {
+      msg.textContent = '복사가 안 돼요. 요약을 길게 눌러 직접 복사해 주세요.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () { legacyCopy(text) ? ok() : fail(); });
+    } else {
+      legacyCopy(text) ? ok() : fail();
+    }
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // ── 이벤트 ───────────────────────────────────────────────
+  function bind() {
+    document.querySelectorAll('[data-type]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.type = btn.getAttribute('data-type');
+        document.querySelectorAll('[data-type]').forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyType();
+      });
+    });
+
+    document.querySelectorAll('[data-chan]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-chan');
+        var idx = state.channels.indexOf(key);
+        if (idx >= 0) state.channels.splice(idx, 1);
+        else state.channels.push(key);
+        // 선택 순서를 화면 버튼 순서로 정리
+        var order = Array.prototype.map.call(document.querySelectorAll('[data-chan]'), function (b) {
+          return b.getAttribute('data-chan');
+        });
+        state.channels.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+        var on = state.channels.indexOf(key) >= 0;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        renderChannels();
+      });
+    });
+
+    $('resetChannels').addEventListener('click', function () {
+      state.channels = [];
+      document.querySelectorAll('[data-chan]').forEach(function (b) {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      renderChannels();
+    });
+
+    $('splitAmt').addEventListener('input', renderSplit);
+    document.querySelectorAll('[data-split]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = parseInt(btn.getAttribute('data-split'), 10);
+        document.querySelectorAll('[data-split]').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        $('splitAmt').value = v.toLocaleString('ko-KR');
+        renderSplit();
+      });
+    });
+    // 금액 직접 입력하면 예시 칩 선택 해제
+    $('splitAmt').addEventListener('input', function () {
+      var cur = $('splitAmt').value.replace(/[^0-9]/g, '');
+      document.querySelectorAll('[data-split]').forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-split') === cur);
+      });
+    });
+
+    document.querySelectorAll('input[data-check]').forEach(function (el) {
+      el.addEventListener('change', function () {
+        renderChecks();
+        $('copyMsg').textContent = '';
+      });
+    });
+
+    $('copyBtn').addEventListener('click', function () {
+      copyText(buildSummary());
+    });
+  }
+
+  function init() {
+    renderCommon();
+    applyType();
+    renderChannels();
+    renderSplit();
+    renderChecks();
+    bind();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  // 검증용 노출 (화면에는 쓰지 않음)
+  window.VatSlot = { CHANNELS: CHANNELS, COMMON_TRAPS: COMMON_TRAPS, CHECK_ITEMS: CHECK_ITEMS, calcSplit: calcSplit, buildSummary: buildSummary };
+})();
+  </script>
+</body>
+</html>
