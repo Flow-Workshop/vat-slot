@@ -520,6 +520,17 @@
     .bridge-sub { margin: 10px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; word-break: keep-all; }
     .bridge-sub .nw { white-space: nowrap; }
 
+
+    /* ── v2 미리보기(로컬 시안): 무료 경계 · 결핍 한 줄 · 유료 1개 ── */
+    .free-boundary { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); letter-spacing: -0.01em; }
+    .free-boundary b { color: var(--ink-2); font-weight: 800; }
+    .v2-cta { margin: 16px 0 2px; padding: 14px 13px 13px; border-radius: 16px; background: #F5F9FF; border: 1.5px solid #BFD7FF; text-align: center; }
+    .v2-deficit { margin: 0 0 10px; font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+    .v2-deficit b { font-weight: 800; color: var(--ink); }
+    .v2-cta .btn { width: 100%; font-size: 14.5px; padding-left: 8px; padding-right: 8px; white-space: nowrap; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 4px; text-decoration: none; }
+    .v2-sub { margin: 9px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+    .v2-sub .nw { white-space: nowrap; }
+
     /* ── 상호 링크 ──────────────────────────────── */
     .xlink { padding: 16px 18px; }
     .xlink-eyebrow { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--ink-3); }
@@ -597,9 +608,19 @@
 
     <!-- ── 결과 ─────────────────────────────────── -->
     <section class="card result" id="result" aria-live="polite" aria-labelledby="resultTitle">
+      <p class="free-boundary">✓ <b>이 계산기는 끝까지 무료예요.</b> 저장·인쇄도 무료.</p>
       <p class="eyebrow" id="resultTitle">고른 채널이 들어가는 칸</p>
       <p class="big" id="resBig">(3) · (4)칸</p>
       <p class="result-sub" id="resSub"></p>
+
+      <div class="v2-cta" id="v2Cta" aria-label="부가세 신고 전 자료 자동 정리표 · 리틀리 월 멤버십">
+        <p class="bridge-tag" id="bridgeTitle" style="margin-bottom:8px;">리틀리 월 멤버십</p>
+        <p class="v2-deficit"><b>9칸 다 채웠는데 신고서 금액이 안 맞으면</b></p>
+        <a class="btn btn-primary" id="bridgeVat"
+          href="https://litt.ly/flowworkshop/sale/mZByXV0?utm_source=vat_slot&amp;utm_medium=web&amp;utm_campaign=vat2027"
+          target="_blank" rel="noopener noreferrer">부가세 신고 전 자료 자동 정리표 →</a>
+        <p class="v2-sub">스마트스토어·쿠팡 정산 파일 넣으면 신고 전 숫자 확인 끝나는 <span class="nw">엑셀·구글시트</span></p>
+      </div>
 
       <div id="chanCards"></div>
 
@@ -708,13 +729,6 @@
     </section>
 
     <!-- ── 결과 하단 · 같은 타깃 유료 직행 버튼 1개 ─────────── -->
-    <section class="card bridge" id="bridge" aria-label="부가세 신고 전 자료 자동 정리표 · 리틀리 월 멤버십">
-      <p class="bridge-tag" id="bridgeTitle">리틀리 월 멤버십</p>
-      <a class="btn btn-primary" id="bridgeVat"
-        href="https://litt.ly/flowworkshop/sale/mZByXV0?utm_source=vat_slot&amp;utm_medium=web&amp;utm_campaign=vat2027"
-        target="_blank" rel="noopener noreferrer">부가세 신고 전 자료 자동 정리표 보기 →</a>
-      <p class="bridge-sub">스마트스토어·쿠팡 정산 파일 넣으면 신고 전 숫자 확인 끝나는 <span class="nw">엑셀·구글시트</span></p>
-    </section>
 
     <section class="card xlink" aria-labelledby="xlinkTitle">
       <p class="xlink-eyebrow" id="xlinkTitle">신고 전에 한 장 더 보고 싶다면</p>
